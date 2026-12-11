@@ -1,0 +1,156 @@
+{
+  "method": "确定性评测：直接调用项目 FSRS-5 实现，读取调度间隔输出，无随机采样",
+  "config": {
+    "request_retention": 0.9,
+    "maximum_interval": 36500,
+    "rating": "3 (Good)",
+    "difficulty": 5.0
+  },
+  "default_interval_curve": [
+    {
+      "stability_days": 1,
+      "scheduled_days": 1,
+      "new_stability": 1.66
+    },
+    {
+      "stability_days": 2,
+      "scheduled_days": 1,
+      "new_stability": 2.22
+    },
+    {
+      "stability_days": 4,
+      "scheduled_days": 1,
+      "new_stability": 4.07
+    },
+    {
+      "stability_days": 8,
+      "scheduled_days": 1,
+      "new_stability": 8.02
+    },
+    {
+      "stability_days": 16,
+      "scheduled_days": 2,
+      "new_stability": 16.01
+    },
+    {
+      "stability_days": 32,
+      "scheduled_days": 4,
+      "new_stability": 32.0
+    },
+    {
+      "stability_days": 64,
+      "scheduled_days": 7,
+      "new_stability": 64.0
+    },
+    {
+      "stability_days": 128,
+      "scheduled_days": 14,
+      "new_stability": 128.0
+    }
+  ],
+  "retention_sensitivity": {
+    "0.8": [
+      {
+        "stability_days": 1,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 2,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 4,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 8,
+        "scheduled_days": 2
+      },
+      {
+        "stability_days": 16,
+        "scheduled_days": 4
+      },
+      {
+        "stability_days": 32,
+        "scheduled_days": 8
+      },
+      {
+        "stability_days": 64,
+        "scheduled_days": 16
+      },
+      {
+        "stability_days": 128,
+        "scheduled_days": 32
+      }
+    ],
+    "0.9": [
+      {
+        "stability_days": 1,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 2,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 4,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 8,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 16,
+        "scheduled_days": 2
+      },
+      {
+        "stability_days": 32,
+        "scheduled_days": 4
+      },
+      {
+        "stability_days": 64,
+        "scheduled_days": 7
+      },
+      {
+        "stability_days": 128,
+        "scheduled_days": 14
+      }
+    ],
+    "0.95": [
+      {
+        "stability_days": 1,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 2,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 4,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 8,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 16,
+        "scheduled_days": 1
+      },
+      {
+        "stability_days": 32,
+        "scheduled_days": 2
+      },
+      {
+        "stability_days": 64,
+        "scheduled_days": 3
+      },
+      {
+        "stability_days": 128,
+        "scheduled_days": 7
+      }
+    ]
+  },
+  "observation": "在 request_retention=0.9 下，间隔 = round(S × (1/0.9 − 1)) ≈ round(S × 0.111)，且最小被 clamp 为 1 天。因此 S 需达到约 14 天间隔才会超过 1 天——表现为间隔增长非常保守。这是当前实现的真实行为，建议作为后续调参依据。"
+}
